@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier | Architecture & Design Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --parchment: #f5f2ed;
+  --linen: #ebe7e0;
+  --ink: #1a1a1a;
+  --graphite: #4a4a4a;
+  --terracotta: #c2703e;
+  --sage: #7a8b6f;
+  --sky: #8fb8d4;
+  --white: #ffffff;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Work Sans', sans-serif; background: var(--parchment); color: var(--ink); overflow-x: hidden; font-weight: 400; }
+h1, h2, h3 { font-family: 'Libre Baskerville', serif; }
+
+/* Reveal System */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── HERO ── */
+.hero { position: relative; overflow: hidden; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: var(--white); }
+.hero::before {
+  content: ''; position: absolute; top: 50%; left: 50%;
+  width: 0; height: 0; z-index: 10;
+  background: var(--parchment);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 200vmax var(--parchment);
+  transition: box-shadow 1.8s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.hero.revealed::before { box-shadow: 0 0 0 0 var(--parchment); }
+.hero-content { position: relative; z-index: 5; text-align: center; padding: 2rem; max-width: 780px; }
+.hero-content h1 { font-size: clamp(2.4rem, 5.5vw, 4rem); font-weight: 700; line-height: 1.2; margin-bottom: 1.5rem; color: var(--ink); }
+.hero-content h1 em { font-style: italic; color: var(--terracotta); }
+.hero-content p { font-size: clamp(1rem, 2vw, 1.15rem); color: var(--graphite); max-width: 480px; margin: 0 auto 2.5rem; line-height: 1.7; font-weight: 300; }
+.btn-terra {
+  display: inline-block; padding: 1rem 2.5rem; background: var(--terracotta); color: var(--white);
+  font-family: 'Work Sans', sans-serif; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.12em;
+  text-transform: uppercase; border: none; cursor: pointer; text-decoration: none;
+  transition: transform 0.3s var(--spring), box-shadow 0.3s ease, background 0.3s ease;
+}
+.btn-terra:hover { transform: scale(1.05); box-shadow: 0 12px 30px rgba(194,112,62,0.3); }
+
+/* Floating Shapes */
+.geo-shapes { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.geo { position: absolute; border: 1px solid rgba(26,26,26,0.08); animation: float 6s ease-in-out infinite; }
+.geo-tri { width: 0; height: 0; border: none; border-left: 30px solid transparent; border-right: 30px solid transparent; border-bottom: 52px solid transparent; border-bottom-color: rgba(194,112,62,0.08); }
+.geo-circle { width: 60px; height: 60px; border-radius: 50%; border-color: rgba(122,139,111,0.15); }
+.geo-square { width: 40px; height: 40px; transform: rotate(45deg); border-color: rgba(143,184,212,0.15); }
+
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+@keyframes pulse { 0%,100% { opacity: 0.6; } 50% { opacity: 1; } }
+@keyframes scroll-left { from { transform: translateX(0); } to { transform: translateX(-33.333%); } }
+@keyframes gradient-shift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+/* ── SECTION UTILITIES ── */
+section { padding: 6rem 2rem; }
+.section-title { font-size: clamp(1.8rem, 3.5vw, 2.6rem); text-align: center; margin-bottom: 0.8rem; font-weight: 700; }
+.section-sub { text-align: center; color: var(--graphite); max-width: 560px; margin: 0 auto 3.5rem; line-height: 1.7; font-weight: 300; }
+.terra-line { width: 40px; height: 2px; background: var(--terracotta); margin: 1rem auto 1.5rem; }
+
+/* ── PROJECTS — Representativeness Heuristic ── */
+.projects { background: var(--white); }
+.projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; max-width: 1100px; margin: 0 auto; }
+.project-card { transition: transform 0.4s var(--spring), box-shadow 0.4s ease; }
+.project-card:hover { transform: translateY(-8px); box-shadow: 0 20px 50px rgba(0,0,0,0.06); }
+.project-img {
+  aspect-ratio: 4/3; margin-bottom: 1.2rem;
+}
+.project-img-residential { background: linear-gradient(135deg, var(--linen), #ddd5c9); }
+.project-img-commercial { background: linear-gradient(135deg, #d4c5b0, var(--linen)); }
+.project-img-cultural { background: linear-gradient(135deg, #c9cec5, var(--linen)); }
+.project-type { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--terracotta); font-weight: 500; margin-bottom: 0.4rem; }
+.project-card h3 { font-size: 1.35rem; margin-bottom: 0.3rem; }
+.project-location { font-size: 0.9rem; color: var(--graphite); font-weight: 300; }
+
+/* ── CLUSTERING — Numbers in Groups ── */
+.clustering { background: var(--parchment); }
+.cluster-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; max-width: 1000px; margin: 0 auto; }
+.cluster-group { text-align: center; padding: 2.5rem 1.5rem; border: 1px solid rgba(26,26,26,0.06); background: var(--white); }
+.cluster-group h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--terracotta); margin-bottom: 1.5rem; font-family: 'Work Sans', sans-serif; font-weight: 600; }
+.cluster-stats { display: flex; flex-direction: column; gap: 1rem; }
+.cluster-stat-value { font-family: 'Libre Baskerville', serif; font-size: 2rem; font-weight: 700; }
+.cluster-stat-label { font-size: 0.8rem; color: var(--graphite); text-transform: uppercase; letter-spacing: 0.1em; font-weight: 400; }
+
+/* ── AVAILABILITY — Vivid Case Study ── */
+.case-study { background: var(--white); }
+.case-study-inner { max-width: 760px; margin: 0 auto; }
+.case-study-quote {
+  font-family: 'Libre Baskerville', serif; font-size: clamp(1.4rem, 3vw, 1.8rem);
+  font-style: italic; line-height: 1.5; color: var(--ink); margin-bottom: 2rem;
+  border-left: 3px solid var(--terracotta); padding-left: 2rem;
+}
+.case-study-body { color: var(--graphite); line-height: 1.8; font-weight: 300; }
+.case-study-body p { margin-bottom: 1.2rem; }
+.case-study-stats { display: flex; gap: 3rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--linen); }
+.cs-stat { text-align: center; }
+.cs-stat-val { font-family: 'Libre Baskerville', serif; font-size: 1.6rem; font-weight: 700; color: var(--terracotta); }
+.cs-stat-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--graphite); margin-top: 0.3rem; }
+
+/* ── COSTLY SIGNALLING ── */
+.signalling { background: var(--parchment); }
+.signalling-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+.signalling-inner h2 { margin-bottom: 0.8rem; }
+.signalling-number { font-family: 'Libre Baskerville', serif; font-size: clamp(3rem, 6vw, 5rem); font-weight: 700; color: var(--terracotta); margin: 2rem 0 0.5rem; }
+.signalling-label { font-size: 1rem; color: var(--graphite); font-weight: 300; margin-bottom: 1.5rem; }
+.signalling-inner p { color: var(--graphite); line-height: 1.7; font-weight: 300; margin-bottom: 1rem; }
+.availability-badge {
+  display: inline-block; margin-top: 1.5rem; padding: 0.6rem 1.5rem;
+  border: 1px solid var(--sage); color: var(--sage); font-size: 0.8rem;
+  text-transform: uppercase; letter-spacing: 0.12em; font-weight: 500;
+}
+
+/* ── PROCESS ── */
+.process { background: var(--white); }
+.process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; max-width: 1000px; margin: 0 auto; position: relative; }
+.process-step { text-align: center; padding: 2rem 1.5rem; position: relative; }
+.process-step::after {
+  content: ''; position: absolute; top: 2.2rem; right: 0; width: 100%; height: 1px;
+  background: var(--linen); z-index: 0;
+}
+.process-step:last-child::after { display: none; }
+.step-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--terracotta);
+  font-family: 'Libre Baskerville', serif; font-size: 1rem; color: var(--terracotta);
+  margin-bottom: 1.2rem; position: relative; z-index: 1; background: var(--white);
+}
+.process-step h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+.process-step p { font-size: 0.85rem; color: var(--graphite); line-height: 1.6; font-weight: 300; }
+
+/* ── MARQUEE ── */
+.marquee-section { background: var(--linen); padding: 1.5rem 0; overflow: hidden; }
+.marquee-track { display: flex; width: max-content; animation: scroll-left 22.5s linear infinite; }
+.marquee-item {
+  white-space: nowrap; padding: 0 2rem; font-family: 'Work Sans', sans-serif; font-size: 0.85rem;
+  text-transform: uppercase; letter-spacing: 0.15em; color: var(--graphite); font-weight: 400;
+  animation: pulse 3s infinite;
+}
+.marquee-item span { color: var(--terracotta); margin-right: 2rem; }
+
+/* ── FINAL CTA ── */
+.final-cta {
+  background: linear-gradient(160deg, var(--parchment), var(--white), var(--linen));
+  background-size: 200% 200%; animation: gradient-shift 8s ease infinite;
+  text-align: center; padding: 8rem 2rem;
+}
+.final-cta h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 0.5rem; font-style: italic; }
+.final-cta p { color: var(--graphite); margin-bottom: 2.5rem; font-size: 1.05rem; font-weight: 300; }
+
+/* ── FOOTER ── */
+footer { background: var(--white); border-top: 1px solid var(--linen); padding: 3rem 2rem; text-align: center; }
+.footer-brand { font-family: 'Libre Baskerville', serif; font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; }
+.footer-brand span { color: var(--sage); }
+footer p { color: var(--graphite); font-size: 0.82rem; font-weight: 300; }
+.footer-links { display: flex; justify-content: center; gap: 2rem; margin: 1rem 0; }
+.footer-links a { color: var(--graphite); text-decoration: none; font-size: 0.82rem; transition: color 0.3s; font-weight: 400; }
+.footer-links a:hover { color: var(--terracotta); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .projects-grid { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+  .cluster-groups { grid-template-columns: 1fr; max-width: 400px; margin: 0 auto; }
+  .process-steps { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .process-step::after { display: none; }
+  .case-study-stats { flex-direction: column; gap: 1.5rem; align-items: center; }
+  section { padding: 4rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO — Iris/Aperture Reveal -->
+<section class="hero" id="hero">
+  <div class="geo-shapes">
+    <div class="geo geo-tri" style="top:12%;left:8%;animation-delay:0s"></div>
+    <div class="geo geo-circle" style="top:20%;right:12%;animation-delay:1.2s"></div>
+    <div class="geo geo-square" style="bottom:25%;left:15%;animation-delay:0.6s"></div>
+    <div class="geo geo-tri" style="bottom:18%;right:10%;animation-delay:2s"></div>
+    <div class="geo geo-circle" style="top:55%;left:75%;animation-delay:1.8s"></div>
+    <div class="geo geo-square" style="top:35%;left:25%;animation-delay:0.3s"></div>
+  </div>
+  <div class="hero-content">
+    <h1>Architecture Is<br><em>Frozen Music</em></h1>
+    <p>We design spaces that move people. Every line, every material, every shadow placed with intention.</p>
+    <a href="#projects" class="btn-terra">Explore Our Work</a>
+  </div>
+</section>
+
+<!-- PROJECTS — Representativeness Heuristic -->
+<section class="projects" id="projects">
+  <h2 class="section-title reveal">Selected Projects</h2>
+  <div class="terra-line reveal"></div>
+  <p class="section-sub reveal">A curated selection from our portfolio. Each project is a dialogue between space, light, and human experience.</p>
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-img project-img-residential"></div>
+      <div class="project-type">Residential</div>
+      <h3>The Glass House</h3>
+      <p class="project-location">Suffolk, England</p>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-img project-img-commercial"></div>
+      <div class="project-type">Commercial</div>
+      <h3>Urban Market Hall</h3>
+      <p class="project-location">Birmingham, England</p>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-img project-img-cultural"></div>
+      <div class="project-type">Cultural</div>
+      <h3>The Archive</h3>
+      <p class="project-location">Edinburgh, Scotland</p>
+    </div>
+  </div>
+</section>
+
+<!-- CLUSTERING — Structured Data Groups -->
+<section class="clustering">
+  <h2 class="section-title reveal">Our Approach in Numbers</h2>
+  <div class="terra-line reveal"></div>
+  <p class="section-sub reveal">Data-driven design. Measured outcomes. Systematic excellence across every dimension of practice.</p>
+  <div class="cluster-groups">
+    <div class="cluster-group reveal">
+      <h3>Design</h3>
+      <div class="cluster-stats">
+        <div>
+          <div class="cluster-stat-value">200+</div>
+          <div class="cluster-stat-label">Projects Completed</div>
+        </div>
+        <div>
+          <div class="cluster-stat-value">15</div>
+          <div class="cluster-stat-label">Design Awards</div>
+        </div>
+        <div>
+          <div class="cluster-stat-value">4</div>
+          <div class="cluster-stat-label">Countries</div>
+        </div>
+      </div>
+    </div>
+    <div class="cluster-group reveal">
+      <h3>Process</h3>
+      <div class="cluster-stats">
+        <div>
+          <div class="cluster-stat-value">8 wk</div>
+          <div class="cluster-stat-label">Average Timeline</div>
+        </div>
+        <div>
+          <div class="cluster-stat-value">3</div>
+          <div class="cluster-stat-label">Review Rounds</div>
+        </div>
+        <div>
+          <div class="cluster-stat-value">1:1</div>
+          <div class="cluster-stat-label">Architect Ratio</div>
+        </div>
+      </div>
+    </div>
+    <div class="cluster-group reveal">
+      <h3>Impact</h3>
+      <div class="cluster-stats">
+        <div>
+          <div class="cluster-stat-value">30%</div>
+          <div class="cluster-stat-label">Energy Reduction Avg</div>
+        </div>
+        <div>
+          <div class="cluster-stat-value">95%</div>
+          <div class="cluster-stat-label">Client Return Rate</div>
+        </div>
+        <div>
+          <div class="cluster-stat-value">12</div>
+          <div class="cluster-stat-label">BREEAM Excellent</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY — Availability Heuristic -->
+<section class="case-study">
+  <h2 class="section-title reveal">The Warehouse Project</h2>
+  <div class="terra-line reveal"></div>
+  <div class="case-study-inner">
+    <blockquote class="case-study-quote reveal">How we turned a derelict warehouse into London's most-booked event space.</blockquote>
+    <div class="case-study-body reveal">
+      <p>When we first walked through the Bermondsey grain warehouse in January 2024, the roof had partially collapsed, pigeons occupied three floors, and the council had flagged it for demolition. The owner gave us four months and a brief that read: "make it extraordinary."</p>
+      <p>We preserved every exposed beam. Ran a new steel frame through the interior like a spine. Installed floor-to-ceiling glass on the south face to flood the ground floor with natural light. The original loading bay doors became the main entrance, their patina left untouched.</p>
+      <p>The venue opened in September 2024. Within six weeks, it was booked solid through the following spring. London Evening Standard called it "the most atmospheric space in Bermondsey." The council withdrew the demolition order. The neighbourhood gained a landmark where there had been a liability.</p>
+    </div>
+    <div class="case-study-stats reveal">
+      <div class="cs-stat">
+        <div class="cs-stat-val">4 months</div>
+        <div class="cs-stat-label">Design to completion</div>
+      </div>
+      <div class="cs-stat">
+        <div class="cs-stat-val">6 weeks</div>
+        <div class="cs-stat-label">To full booking</div>
+      </div>
+      <div class="cs-stat">
+        <div class="cs-stat-val">340%</div>
+        <div class="cs-stat-label">Property value increase</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COSTLY SIGNALLING — Selectivity -->
+<section class="signalling">
+  <div class="signalling-inner">
+    <h2 class="reveal">We Say No More Than<br>We Say Yes</h2>
+    <div class="terra-line reveal"></div>
+    <div class="signalling-number reveal">12</div>
+    <div class="signalling-label reveal">Projects per year. No more.</div>
+    <p class="reveal">We made a decision early: capacity would never dictate quality. Every project we accept receives our complete attention, our senior architects, and our best thinking. The ones we decline receive an honest conversation and a referral to someone who can help.</p>
+    <p class="reveal">This is not scarcity for its own sake. It is a promise that when we commit, we commit fully.</p>
+    <div class="availability-badge reveal">Currently accepting enquiries for Q3 2026</div>
+  </div>
+</section>
+
+<!-- MARQUEE — Mere Exposure -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-item"><span>&#9671;</span> Residential</div>
+    <div class="marquee-item"><span>&#9671;</span> Commercial</div>
+    <div class="marquee-item"><span>&#9671;</span> Cultural</div>
+    <div class="marquee-item"><span>&#9671;</span> Adaptive Reuse</div>
+    <div class="marquee-item"><span>&#9671;</span> Masterplanning</div>
+    <div class="marquee-item"><span>&#9671;</span> Interior Architecture</div>
+    <div class="marquee-item"><span>&#9671;</span> Residential</div>
+    <div class="marquee-item"><span>&#9671;</span> Commercial</div>
+    <div class="marquee-item"><span>&#9671;</span> Cultural</div>
+    <div class="marquee-item"><span>&#9671;</span> Adaptive Reuse</div>
+    <div class="marquee-item"><span>&#9671;</span> Masterplanning</div>
+    <div class="marquee-item"><span>&#9671;</span> Interior Architecture</div>
+    <div class="marquee-item"><span>&#9671;</span> Residential</div>
+    <div class="marquee-item"><span>&#9671;</span> Commercial</div>
+    <div class="marquee-item"><span>&#9671;</span> Cultural</div>
+    <div class="marquee-item"><span>&#9671;</span> Adaptive Reuse</div>
+    <div class="marquee-item"><span>&#9671;</span> Masterplanning</div>
+    <div class="marquee-item"><span>&#9671;</span> Interior Architecture</div>
+  </div>
+</div>
+
+<!-- PROCESS — Staggered Reveal -->
+<section class="process">
+  <h2 class="section-title reveal">How We Work</h2>
+  <div class="terra-line reveal"></div>
+  <p class="section-sub reveal">Four stages. One clear path from first conversation to finished building.</p>
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <div class="step-num">1</div>
+      <h3>Consultation</h3>
+      <p>We listen before we draw. Understanding the brief, the site, the constraints, and the ambition behind the project.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">2</div>
+      <h3>Concept</h3>
+      <p>Initial sketches, massing studies, and material explorations. We present three directions and refine the one that resonates.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">3</div>
+      <h3>Design Development</h3>
+      <p>Detailed drawings, engineering coordination, and planning submissions. Every joint, every threshold, every detail resolved.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">4</div>
+      <h3>Delivery</h3>
+      <p>On-site oversight from concept architect to completion. We do not hand off. We see it through to the final walkthrough.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2 class="reveal">Every great building starts<br>with a conversation.</h2>
+  <div class="terra-line reveal"></div>
+  <p class="reveal">Tell us what you are imagining. We will tell you what is possible.</p>
+  <a href="#" class="btn-terra reveal">Begin a Conversation</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Atelier <span>Studio</span></div>
+  <div class="footer-links">
+    <a href="#">Projects</a>
+    <a href="#">Practice</a>
+    <a href="#">Journal</a>
+    <a href="#">Contact</a>
+  </div>
+  <p>&copy; 2026 Atelier Architecture & Design. All rights reserved.</p>
+</footer>
+
+<script>
+/* ── Iris/Aperture Reveal ── */
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.querySelector('.hero').classList.add('revealed');
+  }, 400);
+});
+
+/* ── Scroll Reveal with IntersectionObserver ── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.transitionDelay = `${entry.target.dataset.delay || 0}s`;
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.dataset.delay = (i % 4) * 0.1;
+  observer.observe(el);
+});
+
+/* ── Smooth Scroll for Anchor Links ── */
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
